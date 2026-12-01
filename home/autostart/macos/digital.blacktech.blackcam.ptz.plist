@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Replace /Users/YOU/BlackCam, copy to ~/Library/LaunchAgents/, then:
+     launchctl load -w ~/Library/LaunchAgents/digital.blacktech.blackcam.ptz.plist -->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>digital.blacktech.blackcam.ptz</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/YOU/BlackCam/home/ptz/.venv/bin/python</string>
+    <string>/Users/YOU/BlackCam/home/ptz/ptz_api.py</string>
+  </array>
+  <key>WorkingDirectory</key><string>/Users/YOU/BlackCam/home/ptz</string>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>StandardErrorPath</key><string>/tmp/blackcam-ptz.log</string>
+</dict>
+</plist>

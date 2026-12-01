@@ -1,0 +1,24 @@
+node_modules/
+dist/
+.wrangler/
+
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+
+# go2rtc writes the Xiaomi login token into its config file
+home/go2rtc.yaml
+
+# cloudflared tunnel credentials and the filled-in config
+*.json.cred
+home/cloudflared.yml
+home/*.json
+!home/*.example.*
+
+# Python
+__pycache__/
+.venv/

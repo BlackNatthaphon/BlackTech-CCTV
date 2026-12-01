@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Replace /Users/YOU/BlackCam, copy to ~/Library/LaunchAgents/, then:
+     launchctl load -w ~/Library/LaunchAgents/digital.blacktech.blackcam.go2rtc.plist
+     (LaunchAgents start when you log in: turn on automatic login, or sleep stays off and you stay logged in.) -->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>digital.blacktech.blackcam.go2rtc</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/YOU/BlackCam/go2rtc</string>
+    <string>-config</string>
+    <string>/Users/YOU/BlackCam/home/go2rtc.yaml</string>
+  </array>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>StandardErrorPath</key><string>/tmp/blackcam-go2rtc.log</string>
+</dict>
+</plist>

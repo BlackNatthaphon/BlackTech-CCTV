@@ -1,0 +1,27 @@
+# Copy to the cloudflared config folder as config.yml (see README) and fill in the <...> values.
+#   Windows: C:\Users\<you>\.cloudflared\config.yml
+#   macOS / Linux: ~/.cloudflared/config.yml
+tunnel: <TUNNEL_ID>
+credentials-file: <PATH_TO>/.cloudflared/<TUNNEL_ID>.json
+
+# cloudflared checks the Cloudflare Access token itself before anything reaches the home computer.
+# teamName = the part before .cloudflareaccess.com; audTag = AUD tag of the cam-home Access app.
+originRequest:
+  access:
+    required: true
+    teamName: <TEAM_NAME>
+    audTag:
+      - <CAM_HOME_AUD_TAG>
+
+ingress:
+  # PTZ API (home/ptz/ptz_api.py)
+  - hostname: cam-home.blacktech.digital
+    path: ^/ptz/(status|move)$
+    service: http://127.0.0.1:8788
+
+  # go2rtc: viewing paths only. Its config/stream editing API can run commands, so it is never exposed.
+  - hostname: cam-home.blacktech.digital
+    path: ^/(stream\.html|video-stream\.js|video-rtc\.js|api/ws|api/frame\.jpeg)$
+    service: http://127.0.0.1:1984
+
+  - service: http_status:404
