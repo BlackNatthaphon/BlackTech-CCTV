@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1115">
+  <meta name="robots" content="noindex, nofollow">
+  <title>BlackCam</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon.svg">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>BlackCam</h1>
+    <span id="me" class="muted"></span>
+  </header>
+  <main id="cams">
+    <p class="muted" id="status">กำลังโหลดกล้อง…</p>
+  </main>
+
+  <template id="cam-tpl">
+    <section class="cam">
+      <div class="cam-head">
+        <h2></h2>
+        <button class="reload" type="button" title="โหลดภาพใหม่">โหลดใหม่</button>
+      </div>
+      <div class="frame"><iframe allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+      <div class="ptz" hidden>
+        <button type="button" data-dir="up" aria-label="หมุนขึ้น">▲</button>
+        <button type="button" data-dir="left" aria-label="หมุนซ้าย">◀</button>
+        <button type="button" data-dir="right" aria-label="หมุนขวา">▶</button>
+        <button type="button" data-dir="down" aria-label="หมุนลง">▼</button>
+      </div>
+      <p class="ptz-note muted" hidden></p>
+    </section>
+  </template>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

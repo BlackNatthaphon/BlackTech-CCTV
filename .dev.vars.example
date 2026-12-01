@@ -1,0 +1,4 @@
+# For `wrangler dev` only. Copy to .dev.vars (git-ignored). Production values go in `wrangler secret put`.
+CAM_ACCESS_CLIENT_ID=
+CAM_ACCESS_CLIENT_SECRET=
+PTZ_TOKEN=

@@ -1,0 +1,16 @@
+# sudo cp to /etc/systemd/system/, replace /opt/blackcam and YOUR_USER, then:
+#   sudo systemctl daemon-reload && sudo systemctl enable --now blackcam-ptz
+[Unit]
+Description=BlackCam PTZ API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=YOUR_USER
+WorkingDirectory=/opt/blackcam/home/ptz
+ExecStart=/opt/blackcam/home/ptz/.venv/bin/python ptz_api.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
