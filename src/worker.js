@@ -1,4 +1,4 @@
-// BlackCam Worker: serves the PWA, reads the camera list from D1 and proxies the camera
+// BlackTech-CCTV Worker: serves the PWA, reads the camera list from D1 and proxies the camera
 // (go2rtc + PTZ API on the home computer) through cam-home.blacktech.digital.
 //
 // Security model
@@ -53,7 +53,7 @@ async function proxyGo2rtc(request, env, url) {
 async function proxyPtz(request, env, url) {
   const action = url.pathname.slice('/api/ptz/'.length);
   const headers = upstreamHeaders(request, env);
-  headers.set('X-BlackCam-Token', env.PTZ_TOKEN || '');
+  headers.set('X-CCTV-Token', env.PTZ_TOKEN || '');
 
   if (action === 'status' && request.method === 'GET') {
     return fetch(new URL('ptz/status', env.CAM_ORIGIN), { headers });

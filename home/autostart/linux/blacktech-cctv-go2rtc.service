@@ -1,0 +1,15 @@
+# sudo cp to /etc/systemd/system/, replace /opt/blacktech-cctv and YOUR_USER, then:
+#   sudo systemctl daemon-reload && sudo systemctl enable --now blacktech-cctv-go2rtc
+[Unit]
+Description=BlackTech-CCTV go2rtc
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=YOUR_USER
+ExecStart=/usr/local/bin/go2rtc -config /opt/blacktech-cctv/home/go2rtc.yaml
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

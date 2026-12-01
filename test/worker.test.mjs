@@ -48,7 +48,7 @@ beforeEach(() => {
 const req = (path, { token = goodToken(), ...init } = {}) => {
   const headers = new Headers(init.headers);
   if (token) headers.set('Cf-Access-Jwt-Assertion', token);
-  return new Request('https://blackcam.example.com' + path, { ...init, headers });
+  return new Request('https://cctv.example.com' + path, { ...init, headers });
 };
 
 test('fails closed when Access is not configured', async () => {
@@ -80,7 +80,7 @@ test('serves assets and camera list to the owner', async () => {
 
 test('proxies only go2rtc viewing paths, with the service token and no Origin', async () => {
   const r = await worker.fetch(req('/cam/api/ws?src=c301', {
-    headers: { Upgrade: 'websocket', Origin: 'https://blackcam.example.com', Cookie: 'CF_Authorization=x' },
+    headers: { Upgrade: 'websocket', Origin: 'https://cctv.example.com', Cookie: 'CF_Authorization=x' },
   }), env);
   assert.equal(await r.text(), 'upstream');
   const { url, init } = upstream[0];
@@ -103,11 +103,11 @@ test('proxies only go2rtc viewing paths, with the service token and no Origin', 
 test('PTZ move: same-origin JSON with a known direction only', async () => {
   const ok = await worker.fetch(req('/api/ptz/move', {
     method: 'POST', body: '{"direction":"left"}',
-    headers: { Origin: 'https://blackcam.example.com', 'Content-Type': 'application/json' },
+    headers: { Origin: 'https://cctv.example.com', 'Content-Type': 'application/json' },
   }), env);
   assert.equal(await ok.text(), 'upstream');
   assert.equal(upstream[0].url, 'https://cam-home.example.com/ptz/move');
-  assert.equal(upstream[0].init.headers.get('X-BlackCam-Token'), 'ptz-token');
+  assert.equal(upstream[0].init.headers.get('X-CCTV-Token'), 'ptz-token');
   assert.equal(upstream[0].init.body, '{"direction":"left"}');
 
   const csrf = await worker.fetch(req('/api/ptz/move', {
@@ -117,7 +117,7 @@ test('PTZ move: same-origin JSON with a known direction only', async () => {
   assert.equal(csrf.status, 403);
   const badDir = await worker.fetch(req('/api/ptz/move', {
     method: 'POST', body: '{"direction":"spin"}',
-    headers: { Origin: 'https://blackcam.example.com', 'Content-Type': 'application/json' },
+    headers: { Origin: 'https://cctv.example.com', 'Content-Type': 'application/json' },
   }), env);
   assert.equal(badDir.status, 400);
   assert.equal(upstream.length, 1);
