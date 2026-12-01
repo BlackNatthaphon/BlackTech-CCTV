@@ -1,5 +1,5 @@
 // Caches only the app shell. Camera streams and APIs (/cam/, /api/) always go to the network.
-const CACHE = 'blackcam-v1';
+const CACHE = 'blacktech-cctv-v1';
 const SHELL = ['/', '/app.js', '/style.css', '/icon.svg', '/manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {

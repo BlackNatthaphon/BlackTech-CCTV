@@ -1,7 +1,7 @@
-"""BlackCam PTZ API: a tiny HTTP server on 127.0.0.1 that turns the Xiaomi camera over MIoT.
+"""BlackTech-CCTV PTZ API: a tiny HTTP server on 127.0.0.1 that turns the Xiaomi camera over MIoT.
 
-Reached only through Cloudflare Tunnel (cloudflared checks the Access token) and the BlackCam
-Worker, which also sends X-BlackCam-Token. Settings come from home/.env (see .env.example).
+Reached only through Cloudflare Tunnel (cloudflared checks the Access token) and the BlackTech-CCTV
+Worker, which also sends X-CCTV-Token. Settings come from home/.env (see .env.example).
 
     GET  /ptz/status  -> {"available": bool, "reason": str}
     POST /ptz/move    {"direction": "left"|"right"|"up"|"down"|"stop"}
@@ -81,7 +81,7 @@ class Camera:
 
 def make_handler(cam, token):
     class Handler(BaseHTTPRequestHandler):
-        server_version = "BlackCamPTZ"
+        server_version = "BlackTechCCTV-PTZ"
 
         def _send(self, status, data):
             body = json.dumps(data, ensure_ascii=False).encode()
@@ -93,7 +93,7 @@ def make_handler(cam, token):
             self.wfile.write(body)
 
         def _authorized(self):
-            given = self.headers.get("X-BlackCam-Token", "")
+            given = self.headers.get("X-CCTV-Token", "")
             return bool(token) and hmac.compare_digest(given.encode(), token.encode())
 
         def do_GET(self):
@@ -138,7 +138,7 @@ def main():
     if len(token) < 24:
         sys.exit("ต้องตั้ง PTZ_TOKEN (อย่างน้อย 24 ตัวอักษร) ใน " + str(ENV_FILE))
     cam = Camera(cfg)
-    print(f"BlackCam PTZ API on http://{HOST}:{PORT} - " + ("พร้อมใช้งาน" if cam.available else cam.reason), flush=True)
+    print(f"BlackTech-CCTV PTZ API on http://{HOST}:{PORT} - " + ("พร้อมใช้งาน" if cam.available else cam.reason), flush=True)
     ThreadingHTTPServer((HOST, PORT), make_handler(cam, token)).serve_forever()
 
 

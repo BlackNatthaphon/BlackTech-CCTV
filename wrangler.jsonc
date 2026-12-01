@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "blackcam",
+  "name": "blacktech-cctv",
   "main": "src/worker.js",
   "compatibility_date": "2026-11-01",
   "observability": { "enabled": true },
@@ -10,12 +10,12 @@
 
   // Only the custom domain, which sits behind Cloudflare Access. A workers.dev or preview URL
   // would be a second way in that the Access app does not cover, so both are off.
-  "routes": [{ "pattern": "blackcam.blacktech.digital", "custom_domain": true }],
+  "routes": [{ "pattern": "cctv.blacktech.digital", "custom_domain": true }],
   "workers_dev": false,
   "preview_urls": false,
 
   "d1_databases": [
-    { "binding": "DB", "database_name": "blackcam-db", "database_id": "b668378d-059a-4626-81a3-690df8275a7a" }
+    { "binding": "DB", "database_name": "cctv-db", "database_id": "2b5c4eb0-c388-40f5-bd9e-959262711646", "migrations_dir": "migrations" }
   ],
 
   "vars": {
@@ -23,7 +23,7 @@
     "CAM_ORIGIN": "https://cam-home.blacktech.digital",
     // Zero Trust team domain, e.g. "myteam.cloudflareaccess.com" (Zero Trust > Settings > Custom pages / Team domain).
     "ACCESS_TEAM_DOMAIN": "",
-    // "Application Audience (AUD) Tag" of the Access app for blackcam.blacktech.digital.
+    // "Application Audience (AUD) Tag" of the Access app for cctv.blacktech.digital.
     // While either value is empty the Worker answers 503 and shows nothing (fails closed).
     "ACCESS_AUD": ""
   }

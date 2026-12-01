@@ -1,9 +1,9 @@
-# BlackCam
+# BlackTech-CCTV
 
 เว็บ PWA ดูกล้องวงจรปิดในบ้าน (Xiaomi C301) จากที่ไหนก็ได้ โดยไม่เปิดพอร์ตเราเตอร์
 
 ```
-มือถือ/คอม ──► blackcam.blacktech.digital ─(Access: อีเมลเจ้าของ + OTP)─► Worker (src/worker.js + public/)
+มือถือ/คอม ──► cctv.blacktech.digital ─(Access: อีเมลเจ้าของ + OTP)─► Worker (src/worker.js + public/)
                                                                             │ service token
                                                                             ▼
                       cam-home.blacktech.digital ─(Access)─► Cloudflare Tunnel "blackcam-home"
@@ -30,7 +30,7 @@
 | `home/autostart/` | ตั้งให้รันเองตอนเปิดเครื่อง (Windows / macOS / Linux) |
 | `test/` | เทสต์ของ Worker (`npm test`) |
 
-ฐานข้อมูล D1 `blackcam-db` มีตาราง `cameras` อยู่แล้ว (กล้อง `c301-1`, `stream_name = c301`)
+ฐานข้อมูล D1 `cctv-db` มีตาราง `cameras` และกล้อง `c301-1` (`stream_name = c301`) อยู่แล้ว · schema อยู่ใน `migrations/0001_cameras.sql`
 
 ---
 
@@ -38,12 +38,12 @@
 
 | โปรแกรม | Windows | macOS | Linux |
 |---|---|---|---|
-| go2rtc **v1.9.13 ขึ้นไป** (ต้องมี source `xiaomi`) | `go2rtc_win64.zip` จาก github.com/AlexxIT/go2rtc/releases แตกไฟล์ไว้ในโฟลเดอร์ BlackCam | `go2rtc_mac_arm64.zip` (ชิป M) หรือ `go2rtc_mac_amd64.zip` | `go2rtc_linux_amd64` / `go2rtc_linux_arm64` → `/usr/local/bin/go2rtc` |
+| go2rtc **v1.9.13 ขึ้นไป** (ต้องมี source `xiaomi`) | `go2rtc_win64.zip` จาก github.com/AlexxIT/go2rtc/releases แตกไฟล์ไว้ในโฟลเดอร์ BlackTech-CCTV | `go2rtc_mac_arm64.zip` (ชิป M) หรือ `go2rtc_mac_amd64.zip` | `go2rtc_linux_amd64` / `go2rtc_linux_arm64` → `/usr/local/bin/go2rtc` |
 | cloudflared | `winget install --id Cloudflare.cloudflared` | `brew install cloudflared` | ตาม pkg.cloudflare.com |
 | Node.js LTS (ใช้ wrangler) | `winget install OpenJS.NodeJS.LTS` | `brew install node` | ตาม nodejs.org |
 | Python 3.10+ (API หมุนกล้อง) | `winget install Python.Python.3.12` | `brew install python` | มีอยู่แล้ว |
 
-จากนั้นในโฟลเดอร์ BlackCam:
+จากนั้นในโฟลเดอร์ BlackTech-CCTV:
 
 ```bash
 npm install
@@ -102,19 +102,19 @@ npm test
 npx wrangler deploy
 ```
 
-เว็บอยู่ที่ **https://blackcam.blacktech.digital** (ปิด workers.dev และ preview URL ไว้ เพื่อไม่ให้มีทางเข้าที่ Access ไม่ครอบ)
+เว็บอยู่ที่ **https://cctv.blacktech.digital** (ปิด workers.dev และ preview URL ไว้ เพื่อไม่ให้มีทางเข้าที่ Access ไม่ครอบ)
 
 ## 5. Cloudflare Access (Zero Trust) — ห้ามข้าม
 
 ใน one.dash.cloudflare.com:
 
 1. **Settings → Authentication → Login methods**: เปิด **One-time PIN**
-2. **Access → Service auth → Service tokens → Create**: ชื่อ `blackcam-worker` → เก็บ Client ID / Secret ไปใส่ `wrangler secret put` (ขั้นที่ 4)
-3. **Access → Applications → Add → Self-hosted** ชื่อ `BlackCam cam-home`, domain `cam-home.blacktech.digital`
+2. **Access → Service auth → Service tokens → Create**: ชื่อ `blacktech-cctv-worker` → เก็บ Client ID / Secret ไปใส่ `wrangler secret put` (ขั้นที่ 4)
+3. **Access → Applications → Add → Self-hosted** ชื่อ `BlackTech-CCTV cam-home`, domain `cam-home.blacktech.digital`
    - Policy 1: **Allow** · Include → Emails → อีเมลเจ้าของ
-   - Policy 2: **Service Auth** · Include → Service Token → `blackcam-worker`
+   - Policy 2: **Service Auth** · Include → Service Token → `blacktech-cctv-worker`
    - คัดลอก **Application Audience (AUD) Tag** → `audTag` ใน `config.yml` ของ cloudflared
-4. **Add → Self-hosted** ชื่อ `BlackCam web`, domain `blackcam.blacktech.digital`
+4. **Add → Self-hosted** ชื่อ `BlackTech-CCTV web`, domain `cctv.blacktech.digital`
    - Policy: **Allow** · Include → Emails → อีเมลเจ้าของ
    - คัดลอก AUD Tag → `ACCESS_AUD` ใน `wrangler.jsonc`, team domain (`<team>.cloudflareaccess.com`) → `ACCESS_TEAM_DOMAIN` แล้ว `npx wrangler deploy` อีกครั้ง
 5. ทดสอบในหน้าต่างไม่ระบุตัวตน: เปิดทั้งสองโดเมน ต้องเจอหน้าขอ PIN และอีเมลอื่นต้องเข้าไม่ได้

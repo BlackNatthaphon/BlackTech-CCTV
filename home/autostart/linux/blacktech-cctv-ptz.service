@@ -1,0 +1,16 @@
+# sudo cp to /etc/systemd/system/, replace /opt/blacktech-cctv and YOUR_USER, then:
+#   sudo systemctl daemon-reload && sudo systemctl enable --now blacktech-cctv-ptz
+[Unit]
+Description=BlackTech-CCTV PTZ API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=YOUR_USER
+WorkingDirectory=/opt/blacktech-cctv/home/ptz
+ExecStart=/opt/blacktech-cctv/home/ptz/.venv/bin/python ptz_api.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
