@@ -30,7 +30,7 @@
 | `home/autostart/` | ตั้งให้รันเองตอนเปิดเครื่อง (Windows / macOS / Linux) |
 | `test/` | เทสต์ของ Worker (`npm test`) |
 
-ฐานข้อมูล D1 `blackcam-db` มีตาราง `cameras` อยู่แล้ว (กล้อง `c301-1`, `stream_name = c301`)
+ฐานข้อมูล D1 `cctv-db` มีตาราง `cameras` และกล้อง `c301-1` (`stream_name = c301`) อยู่แล้ว · schema อยู่ใน `migrations/0001_cameras.sql`
 
 ---
 
